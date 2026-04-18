@@ -1,35 +1,110 @@
+# TableTrack
+
 <p align="center">
-  <img src="public/images/chirper_logo.svg" alt="Chirper Logo" width="400">
+  <h1 align="center">The Complete SaaS Restaurant Management Solution</h1>
 </p>
 
-# Chirper
-
-This is a demo application for the Laravel Learn Bootcamp mini course that can be found at [https://laravel.com/learn](https://laravel.com/learn).
-
-## Video Tutorial
-
 <p align="center">
-  <a href="https://youtu.be/MOLZOXqaomM">
-    <img src="https://img.youtube.com/vi/MOLZOXqaomM/maxresdefault.jpg" alt="Laravel Bootcamp Video Tutorial" width="600">
+  <a href="https://1.envato.market/tabletrack">
+    <img src="https://img.shields.io/badge/Buy%20on%20CodeCanyon-TableTrack-82B541?style=for-the-badge&logo=envato" alt="Buy on CodeCanyon">
   </a>
 </p>
 
-Watch the walkthrough video: [https://youtu.be/MOLZOXqaomM](https://youtu.be/MOLZOXqaomM)
+<p align="center">
+  <a href="https://1.envato.market/tabletrack">
+    <strong>🚀 Get TableTrack Now →</strong>
+  </a>
+</p>
 
-## About
+---
 
-Chirper is a simple social media platform built with Laravel that demonstrates the framework's core features and best practices. The application showcases modern Laravel development techniques including:
+## About TableTrack
 
-- Authentication and authorization
-- Database migrations and Eloquent ORM
-- Form validation and request handling
-- Blade templating engine
-- Tailwind CSS for styling
+TableTrack is a comprehensive SaaS-based restaurant management solution that revolutionizes how restaurants operate. Built with **Laravel** and **Livewire**, it offers a modern, responsive interface for seamless restaurant management.
 
-## Getting Started
+Whether you're running a single restaurant or managing multiple locations, TableTrack provides all the tools you need to streamline operations, improve efficiency, and grow your business.
 
-To run this application locally, follow the instructions in the [Laravel documentation](https://laravel.com/docs) to get your development server up and running or watch the video tutorial linked above.
+## 🎯 Key Features
 
-## License
+-   **🍽️ Multi-Restaurant Management** - Manage multiple restaurant locations from a single dashboard
+-   **📋 Table & Reservation Management** - Efficiently manage tables, reservations, and seating
+-   **🍕 Menu & Order Management** - Complete menu management with real-time order processing
+-   **👨‍🍳 Kitchen Display System (KDS)** - Streamline kitchen operations with digital order displays
+-   **📦 Inventory Management** - Track stock levels, manage suppliers, and automate reordering
+-   **👥 Staff Management & Scheduling** - Manage staff, roles, permissions, and schedules
+-   **📊 Real-time Analytics & Reports** - Comprehensive reporting and analytics dashboard
+-   **🌍 Multi-language Support** - Support for multiple languages and currencies
+-   **💳 Subscription & Payment Integration** - Built-in subscription management and payment gateways
+-   **💰 Cash Register Module** - Complete cash register and transaction management
+-   **📱 Kiosk Mode** - Self-service kiosk for customers
+-   **🔔 SMS Notifications** - Automated SMS notifications for orders and updates
+-   **🏢 Multi-POS Support** - Multiple point-of-sale locations management
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🛠️ Technology Stack
+
+-   **Framework:** Laravel
+-   **Frontend:** Livewire
+-   **Database:** MySQL/PostgreSQL
+-   **Payment Gateways:** Stripe, PayPal, Mollie, Flutterwave, Paystack, Razorpay, and more
+
+## 📋 Requirements
+
+-   PHP >= 8.2
+-   MySQL >= 5.7 
+-   Composer
+-   Node.js & NPM
+-   Web Server (Apache/Nginx)
+
+## 🚀 Installation
+
+1. Purchase and download TableTrack from [CodeCanyon](https://1.envato.market/tabletrack)
+2. Extract the files to your web server directory
+3. Follow the installation wizard in your browser
+4. Configure your database and settings
+5. Start managing your restaurant!
+
+## 📖 Documentation
+
+Comprehensive documentation is included with your purchase. Check the `documentation/` folder for detailed setup and usage instructions.
+
+## 🎨 Modules
+
+TableTrack comes with several powerful modules:
+
+-   **Backup Module** - Automated database backups
+-   **Cash Register Module** - Complete cash management system
+-   **Inventory Module** - Advanced inventory tracking
+-   **Kiosk Module** - Self-service kiosk functionality
+-   **Kitchen Module** - Kitchen display system
+-   **Language Pack Module** - Multi-language support
+-   **MultiPOS Module** - Multiple POS locations
+-   **SMS Module** - SMS notifications
+-   **Subdomain Module** - Multi-tenant subdomain support
+
+## 💰 Purchase
+
+Get TableTrack today and transform your restaurant operations:
+
+<p align="center">
+  <a href="https://1.envato.market/tabletrack" style="font-size: 18px; padding: 15px 30px; background-color: #82B541; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">
+    <strong>Buy TableTrack on CodeCanyon →</strong>
+  </a>
+</p>
+
+## 📞 Support
+
+For support, feature requests, or questions, please contact us through the CodeCanyon support system.
+
+## 📄 License
+
+This is a commercial software. Please refer to your purchase license agreement for terms and conditions.
+
+---
+
+<p align="center">
+  Made with ❤️ for restaurant owners worldwide
+</p>
+
+<p align="center">
+  <a href="https://1.envato.market/tabletrack">Get TableTrack Now</a>
+</p>

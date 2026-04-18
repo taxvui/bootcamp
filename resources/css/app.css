@@ -1,294 +1,298 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-
-    --animate-fade-out: fade-out 4s ease-in-out forwards;
-
-    @keyframes fade-out {
-
-        0%,
-        70% {
-            opacity: 1;
-        }
-
-        100% {
-            opacity: 0;
-            pointer-events: none;
-        }
+@layer base {
+    :root {
+      --color-base: 167, 139, 250;
     }
 }
 
-/* CHIRPER CUSTOM LARAVEL THEME */
-:root:has(input.theme-controller[value=laravelChirper]:checked),
-[data-theme="laravelChirper"] {
-  color-scheme: light;
 
-  /* Canvas + text (neutral / cooler beige balance) */
-  --color-base-50:  #fafafa;  /* almost pure white, very faint gray */
-  --color-base-100: #f7f7f8;  /* neutral canvas */
-  --color-base-200: #ededee;  /* light neutral gray (still contrasty w/ border) */
-  --color-base-300: #e0e1e3;  /* mid gray, cooler but not blue */
-  --color-base-content: #1a1a1c; /* neutral dark, softer than #111113 */
-
-  /* Text tones */
-  --text-12: var(--color-base-content);
-  --text-10: color-mix(in oklab, var(--color-base-content) 64%, transparent);
-
-  /* Brand / actions */
-  --color-primary: #5580d2;            /* cooler button blue */
-  --color-primary-content: #ffffff;
-  --color-secondary: #2f3136;          /* neutral charcoal */
-  --color-secondary-content: #ffffff;
-  --link: #5580d2;
-  --link-hover: color-mix(in oklab, #5580d2 80%, black);
-
-  /* Borders / elevation */
-  --border: 1px;
-  --border-color-soft: rgba(0, 0, 0, 0.08); /* slightly stronger for visibility */
-
-  /* Radii + misc */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-field: 8px;
-  --radius-box: 10px;
-
-  --radius-selector: var(--radius-sm);
-  --radius-field: var(--radius-field);
-  --radius-box: var(--radius-box);
-
-  --depth: 1;
-  --noise: 0;
+[x-cloak] {
+    display: none;
 }
 
-/* Page background & base text */
-html[data-theme="laravelChirper"],
-:root:has(input.theme-controller[value=laravelChirper]:checked) body {
-    color: var(--text-12);
+/* Hide Specific Trix Buttons */
+.trix-button-group--file-tools,
+.trix-button--icon-code,
+.trix-button--icon-decrease-nesting-level,
+.trix-button--icon-increase-nesting-level,
+.trix-button--icon-strike {
+    display: none !important;
 }
 
-/* Navbar = sand + hairline bottom */
-.navbar {
-    background: var(--color-base-100);
-    border-bottom: var(--border) solid var(--border-color-soft);
-    backdrop-filter: saturate(140%) blur(6px);
+/* Trix Button Customization */
+.trix-button-group,
+.trix-button {
+    border: none !important;
+    border-top: none !important;
+    margin-left: 2px !important;
+    margin-right: 2px !important;
+    font-size: 13px !important;
+    padding: 0 !important;
 }
 
-/* Cards — no shadow, soft border, tidy radius */
-:where(.card) {
-    background: var(--color-base-100);
-    color: var(--text-12);
-    border-radius: var(--radius-box);
-    border: var(--border) solid var(--border-color-soft);
-    box-shadow: none !important;
-    /* kill all shadows */
-    transition: none;
-    /* no hover lift */
+/* Active Button Style */
+.trix-button.trix-active {
+    border: 1px solid #000000 !important;
+    background: white !important;
+    color: #000;
+    border-radius: 3px;
 }
 
-:where(.card:hover),
-:where(.card.shadow),
-:where(.card.shadow:hover) {
-    box-shadow: none !important;
+/* Trix Content Styles */
+.trix-content {
+  @apply w-full;
 }
 
-:where(.card .card-body) {
-    padding: .875rem .875rem 1.125rem;
+.trix-content h1 {
+  font-size: 1.25rem !important;
+  line-height: 1.25rem !important;
+  @apply leading-5 font-semibold mb-4;
 }
 
-/* a hair more breathing room */
-
-/* INPUTS / TEXTAREAS */
-:where(.input, .textarea) {
-    border-radius: var(--radius-field);
-    border: var(--border) solid var(--border-color-soft);
-    background: #fff;
+.trix-content a:not(.no-underline) {
+  @apply underline;
 }
 
-/* reduce default textarea padding a touch */
-:where(.textarea) {
-    padding: .625rem .75rem;
+
+.trix-content ul {
+  list-style-type: disc;
+  padding-left: 1rem;
 }
 
-/* inside cards, a hair tighter */
-.card :where(.textarea) {
-    padding: .5625rem .75rem;
+.trix-content ol {
+  list-style-type: decimal;
+  padding-left: 1rem;
 }
 
-:where(.input:focus, .textarea:focus) {
-    outline: 2px solid color-mix(in oklab, var(--color-primary) 25%, transparent);
-    outline-offset: 2px;
+.trix-content pre {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  font-family: monospace;
+  font-size: 1.5em;
+  padding: 0.5em;
+  white-space: pre;
+  background-color: #eee;
+  overflow-x: auto;
 }
 
-/* LINKS (site-wide) */
-a {
-    color: var(--link);
+.trix-content blockquote {
+  border: 0 solid #ccc;
+  border-left-width: 0px;
+  border-left-width: 0.3em;
+  margin-left: 0.3em;
+  padding-left: 0.6em;
 }
 
-a:hover {
-    color: var(--link-hover);
+/* Pikaday Size Reduction */
+.pika-lendar {
+  width: 200px !important;
+  margin: 6px !important;
 }
 
-/* Fix: anchor-buttons should NOT be blue like links */
-:where(a.btn) {
-    color: inherit;
-    text-decoration: none;
+.pika-label {
+  font-size: 12px !important;
+  line-height: 18px !important;
+  padding: 4px 2px !important;
 }
 
-/* BUTTONS */
-:where(.btn) {
-    border-radius: 5px;
-    box-shadow: none;
-    font-weight: 500;
-    /* medium */
-    font-size: 0.875rem;
-    /* Tailwind text-base */
-    line-height: 1.25rem;
-    /* align with text-base */
-    padding-inline: 1rem;
-    /* a bit more horizontal breathing room */
+.pika-table th {
+  font-size: 11px !important;
+  line-height: 20px !important;
 }
 
-:where(.btn-primary),
-:where(a.btn-primary) {
-    background: var(--color-primary);
-    color: var(--color-primary-content);
+.pika-button {
+  font-size: 11px !important;
+  line-height: 14px !important;
+  padding: 4px !important;
+}
+
+.pika-week {
+  font-size: 10px !important;
+}
+
+.pika-prev,
+.pika-next {
+  width: 18px !important;
+  height: 26px !important;
+}
+
+/* Pikaday Dark Mode Styles */
+.dark .pika-single {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+.dark .pika-label {
+  background-color: #1f2937;
+  color: #f3f4f6;
+}
+
+.dark .pika-table th {
+  color: #9ca3af;
+}
+
+.dark .pika-button {
+  color: #d1d5db;
+  background: #374151;
+}
+
+.dark .pika-button:hover {
+  background: #4b5563;
+  color: #f3f4f6;
+}
+
+.dark .pika-week {
+  color: #9ca3af;
+}
+
+.dark .is-today .pika-button {
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.dark .is-selected .pika-button,
+.dark .has-event .pika-button {
+  color: #fff;
+  background: #3b82f6;
+  box-shadow: inset 0 1px 3px #2563eb;
+}
+
+.dark .has-event .pika-button {
+  background: #1e40af;
+  box-shadow: inset 0 1px 3px #1e3a8a;
+}
+
+.dark .is-disabled .pika-button,
+.dark .is-inrange .pika-button {
+  background: #1e3a8a;
+  color: #6b7280;
+}
+
+.dark .is-startrange .pika-button {
+  color: #fff;
+  background: #10b981;
+}
+
+.dark .is-endrange .pika-button {
+  color: #fff;
+  background: #3b82f6;
+}
+
+.dark .pika-prev,
+.dark .pika-next {
+  opacity: 0.7;
+  filter: brightness(0) invert(1);
+}
+
+.dark .pika-prev:hover,
+.dark .pika-next:hover {
+  opacity: 1;
+  filter: brightness(0) invert(1);
+}
+
+.dark .pika-prev.is-disabled,
+.dark .pika-next.is-disabled {
+  opacity: 0.3;
+  filter: brightness(0) invert(1);
+}
+
+
+ /* Hide number input spinners in time picker */
+ .time-picker-input::-webkit-inner-spin-button,
+ .time-picker-input::-webkit-outer-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+ }
+ .time-picker-input {
+     -moz-appearance: textfield;
+ }
+
+ /* Pikaday dark theme */
+.dark .pika-single {
+    background: #1f2937 !important; /* Tailwind slate-800 */
+    border: 1px solid #374151 !important; /* slate-700 */
+    color: #e5e7eb !important; /* gray-200 */
+    border-radius: 8px;
+}
+
+.dark .pika-title select {
+    background: #374151 !important;
+    color: #e5e7eb !important;
+    border: none !important;
+}
+
+.dark .pika-button {
+    background: transparent !important;
+    color: #e5e7eb !important;
+}
+
+.dark .pika-button:hover {
+    background: #4b5563 !important; /* slate-600 */
+    color: white !important;
+}
+
+.dark .is-selected .pika-button {
+    background: #6d28d9 !important; /* purple-700 */
+    color: white !important;
+}
+
+.dark .pika-table th {
+    color: #cbd5e1 !important;
+}
+
+.dark .is-today .pika-button {
+    border: 1px solid #8b5cf6 !important; /* violet border for today */
+    color: #c4b5fd !important;
+}
+
+
+
+/* Base picker panel */
+.dark-pikaday.pika-single {
+    background-color: #1e293b !important; /* slate-800 */
+    color: #f1f5f9 !important; /* light text */
+    border: 1px solid #475569 !important; /* slate-600 */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* Header */
+.dark-pikaday .pika-title select {
+    background: #334155;
+    color: #e2e8f0;
     border: none;
 }
 
-:where(.btn-primary:hover),
-:where(a.btn-primary:hover) {
-    background: color-mix(in oklab, var(--color-primary) 85%, black);
+/* Day buttons */
+.dark-pikaday .pika-button {
+    background: none;
+    color: #e2e8f0;
 }
 
-:where(.btn-ghost),
-:where(a.btn-ghost) {
-    color: var(--text-12);
-    border: var(--border) solid var(--border-color-soft);
-    background: transparent;
+.dark-pikaday .pika-button:hover {
+    background: #475569;
+    color: white;
 }
 
-:where(.btn-ghost:hover),
-:where(a.btn-ghost:hover) {
-    background: rgba(0, 0, 0, 0.03);
+/* Selected day */
+.dark-pikaday .is-selected .pika-button {
+    background: #6366f1;
+    color: #fff;
 }
 
-:where(.btn-sm) {
-    height: 2rem;
-    min-height: 2rem;
-    padding-inline: .75rem;
+/* Today highlight */
+.dark-pikaday .is-today .pika-button {
+    border: 1px solid #94a3b8;
+    color: #cbd5e1;
 }
 
-:where(.btn-xs) {
-    height: 1.5rem;
-    min-height: 1.5rem;
-    padding-inline: .5rem;
-    font-size: .75rem;
-}
-
-
-/* Toast-only success color */
-:where(.toast) {
-    --color-success: #598b6e;
-    --color-success-content: #ffffff;
-}
-
-/* Hairline border + ensure text/icons pick up the content color */
-:where(.toast .alert-success) {
-    background: var(--color-success);
-    color: var(--color-success-content);
-    border: var(--border) solid rgba(0, 0, 0, 0.08);
-}
-
-/* “link-primary” utility should be Laravel red, not Tailwind blue */
-:where(.link-primary) {
-    color: var(--color-primary) !important;
-}
-
-:where(.link-primary:hover) {
-    color: color-mix(in oklab, var(--color-primary) 85%, black) !important;
-}
-
-/* Timestamps / separators (like your `·` and “ago”) */
-.text-base-content\/60 {
-    color: var(--text-10) !important;
-}
-
-/* Footer strip */
-footer.footer {
-    background: var(--color-base-200);
-    color: var(--text-10);
-}
-
-
-/* 1) Links shouldn't style buttons (fixes blue anchor-buttons) */
-a:not(.btn) {
-    color: var(--link);
-}
-
-a:not(.btn):hover {
-    color: var(--link-hover);
-}
-
-/* Anchor buttons keep button colors in all states */
-a.btn,
-a.btn:visited {
-    color: inherit !important;
-    text-decoration: none;
-}
-
-a.btn-ghost,
-a.btn-ghost:visited {
-    color: var(--text-12) !important;
-}
-
-a.btn-primary,
-a.btn-primary:visited {
-    color: var(--color-primary-content) !important;
-}
-
-/* keep ghost text from turning blue on hover */
-a.btn-ghost:hover {
-    color: var(--text-12) !important;
-}
-
-/* 2) Auth inputs full width inside cards/labels */
-.card .input,
-.card .textarea,
-.floating-label>input,
-.floating-label>.input,
-.floating-label>.textarea {
-    width: 100%;
-}
-
-/* 3) Slightly rounder cards & fields (closer to Community) */
-:root:has(input.theme-controller[value=laravelChirper]:checked),
-[data-theme="laravelChirper"] {
-    --radius-box: 10px;
-    /* was 8px */
-    --radius-field: 8px;
-    /* was 6px */
-    --noise: 0;
-    /* was 1; Community look is clean */
-}
-
-/* ensure cards pick up the token over defaults */
-.card {
-    border-radius: var(--radius-box) !important;
-}
-
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-weight: 400 !important;
+/* Disabled dates */
+.dark-pikaday .is-disabled .pika-button {
+    opacity: 0.4;
 }

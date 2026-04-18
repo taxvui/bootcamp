@@ -13,7 +13,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'TableTrack'),
+    'main_application_subdomain' => env('MAIN_APPLICATION_SUBDOMAIN'),
+    'main_domain_name' => env('MAIN_DOMAIN_NAME', null),
+    'short_domain_name' => env('SHORT_DOMAIN_NAME', false),
+    'redirect_https' => env('REDIRECT_HTTPS', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -54,6 +58,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'asset_url' => (filter_var(env('CDN_ENABLED', false), FILTER_VALIDATE_BOOLEAN) && env('CDN_URL'))
+        ? rtrim(env('CDN_URL'), '/')
+        : env('ASSET_URL'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
@@ -65,7 +73,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'UTC'),
 
     /*
     |--------------------------------------------------------------------------
@@ -80,7 +88,7 @@ return [
 
     'locale' => env('APP_LOCALE', 'en'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => 'eng',
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
@@ -101,7 +109,7 @@ return [
 
     'previous_keys' => [
         ...array_filter(
-            explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
+            explode(',', env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
 
